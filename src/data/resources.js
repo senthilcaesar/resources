@@ -357,6 +357,16 @@ export const RESOURCES = [
     color: '#96A874',
   },
   {
+    name: 'Microsoft IQ',
+    description:
+      "Microsoft's unified intelligence layer for enterprise AI, grounding agents and Copilot in Work IQ, Fabric IQ, Foundry IQ and Web IQ.",
+    category: 'AI & Machine Learning',
+    importance: 'High',
+    tags: ['ai', 'microsoft', 'agents', 'copilot', 'foundry', 'fabric', 'enterprise'],
+    url: 'https://learn.microsoft.com/en-us/microsoft-iq',
+    color: '#D97757',
+  },
+  {
     name: 'GraphRAG',
     description:
       "Microsoft's graph-based Retrieval-Augmented Generation system for extracting structured knowledge graphs from unstructured text.",
