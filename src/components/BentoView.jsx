@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Copy,
@@ -11,7 +11,16 @@ import {
   Sparkles,
   ArrowUpRight,
 } from 'lucide-react';
-import { CATEGORY_STYLES } from '../data/resources';
+import * as LucideIcons from 'lucide-react';
+import {
+  RESOURCES,
+  CATEGORY_STYLES,
+  CATEGORY_ICONS,
+} from '../data/resources';
+
+// Same category order as the sidebar: first appearance in the full dataset
+const CATEGORY_ORDER = [...new Set(RESOURCES.map((r) => r.category))];
+import Highlight from './Highlight';
 
 const formatUrlParts = (rawUrl) => {
   try {
@@ -30,7 +39,7 @@ const formatUrlParts = (rawUrl) => {
   }
 };
 
-function BentoCard({
+const BentoCard = React.forwardRef(function BentoCard({
   resource,
   onCopy,
   copiedId,
@@ -39,7 +48,8 @@ function BentoCard({
   onToggleBookmark,
   onTagClick,
   playClick,
-}) {
+  searchQuery,
+}, ref) {
   const isCopied = copiedId === resource.name;
   const isPinned = isBookmarked(resource.name);
   const formattedUrl = formatUrlParts(resource.url);
@@ -65,6 +75,7 @@ function BentoCard({
 
   return (
     <motion.article
+      ref={ref}
       layout
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -119,10 +130,14 @@ function BentoCard({
         onClick={() => onSelectResource(resource)}
       >
         <h3 className='bento-card-title'>
-          <span>{resource.name}</span>
+          <span>
+            <Highlight text={resource.name} query={searchQuery} />
+          </span>
           <ArrowUpRight size={16} className='bento-title-arrow' />
         </h3>
-        <p className='bento-card-desc'>{resource.description}</p>
+        <p className='bento-card-desc'>
+          <Highlight text={resource.description} query={searchQuery} />
+        </p>
       </div>
 
       {/* Tags & Code Snippet Indicator */}
@@ -207,7 +222,7 @@ function BentoCard({
       </div>
     </motion.article>
   );
-}
+});
 
 export default function BentoView({
   resources,
@@ -217,6 +232,7 @@ export default function BentoView({
   onTagClick,
   playClick,
   playSuccess,
+  searchQuery,
 }) {
   const [copiedId, setCopiedId] = useState(null);
 
@@ -227,23 +243,62 @@ export default function BentoView({
     setTimeout(() => setCopiedId(null), 2000);
   };
 
+  // Group into category sections, always in sidebar order
+  const sections = useMemo(() => {
+    const groups = new Map();
+    resources.forEach((r) => {
+      if (!groups.has(r.category)) groups.set(r.category, []);
+      groups.get(r.category).push(r);
+    });
+    return [...groups.entries()].sort(
+      ([a], [b]) => CATEGORY_ORDER.indexOf(a) - CATEGORY_ORDER.indexOf(b),
+    );
+  }, [resources]);
+
   return (
-    <div className='bento-grid-layout'>
-      <AnimatePresence mode='popLayout'>
-        {resources.map((resource) => (
-          <BentoCard
-            key={resource.name}
-            resource={resource}
-            onCopy={handleCopy}
-            copiedId={copiedId}
-            onSelectResource={onSelectResource}
-            isBookmarked={isBookmarked}
-            onToggleBookmark={onToggleBookmark}
-            onTagClick={onTagClick}
-            playClick={playClick}
-          />
-        ))}
-      </AnimatePresence>
+    <div className='bento-sections'>
+      {sections.map(([category, items]) => {
+        const style = CATEGORY_STYLES[category] || CATEGORY_STYLES.Default;
+        const iconName = CATEGORY_ICONS[category] || CATEGORY_ICONS.Default;
+        const Icon = LucideIcons[iconName] || LucideIcons.Folder;
+        return (
+          <section
+            key={category}
+            className='bento-section'
+            style={{
+              '--category-color': style.color,
+              '--category-bg': style.bg,
+              '--category-border': style.border,
+            }}
+          >
+            <h2 className='bento-section-header'>
+              <span className='bento-section-icon'>
+                <Icon size={16} />
+              </span>
+              <span className='bento-section-title'>{category}</span>
+              <span className='bento-section-count'>{items.length}</span>
+            </h2>
+            <div className='bento-grid-layout'>
+              <AnimatePresence mode='popLayout'>
+                {items.map((resource) => (
+                  <BentoCard
+                    key={resource.name}
+                    resource={resource}
+                    onCopy={handleCopy}
+                    copiedId={copiedId}
+                    onSelectResource={onSelectResource}
+                    isBookmarked={isBookmarked}
+                    onToggleBookmark={onToggleBookmark}
+                    onTagClick={onTagClick}
+                    playClick={playClick}
+                    searchQuery={searchQuery}
+                  />
+                ))}
+              </AnimatePresence>
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }

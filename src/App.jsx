@@ -208,6 +208,17 @@ function App() {
           {/* Active Filter Chips / Status Banner */}
           <div className='filter-status-banner'>
             <div className='flex flex-wrap items-center gap-2'>
+              {(searchQuery.trim() || filteredResources.length !== RESOURCES.length) && (
+                <span className='result-count' aria-live='polite'>
+                  Showing <strong>{filteredResources.length}</strong> of{' '}
+                  {RESOURCES.length}
+                  {searchQuery.trim() && (
+                    <>
+                      {' '}for <q>{searchQuery.trim()}</q>
+                    </>
+                  )}
+                </span>
+              )}
               {activeCategory !== 'All' && (
                 <span className='active-filter-chip'>
                   <span>Category: {activeCategory}</span>
@@ -269,6 +280,7 @@ function App() {
                   onTagClick={handleTagClick}
                   playClick={playClick}
                   playSuccess={playSuccess}
+                  searchQuery={searchQuery}
                 />
               )}
 
@@ -281,6 +293,7 @@ function App() {
                   onTagClick={handleTagClick}
                   playClick={playClick}
                   playSuccess={playSuccess}
+                  searchQuery={searchQuery}
                 />
               )}
             </div>

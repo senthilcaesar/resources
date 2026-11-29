@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import Highlight from './Highlight';
 import {
   ArrowUpDown,
   ArrowUp,
@@ -19,6 +20,7 @@ export default function DenseTableView({
   onTagClick,
   playClick,
   playSuccess,
+  searchQuery,
 }) {
   const [sortField, setSortField] = useState('name');
   const [sortOrder, setSortOrder] = useState('asc');
@@ -153,10 +155,10 @@ export default function DenseTableView({
                       onClick={() => onSelectResource(res)}
                       className='dense-resource-title'
                     >
-                      {res.name}
+                      <Highlight text={res.name} query={searchQuery} />
                     </button>
                     <span className='dense-resource-desc'>
-                      {res.description}
+                      <Highlight text={res.description} query={searchQuery} />
                     </span>
                   </div>
                 </td>

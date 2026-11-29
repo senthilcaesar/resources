@@ -1,5 +1,15 @@
 export const RESOURCES = [
   {
+    name: 'Microsoft IQ',
+    description:
+      "Microsoft's unified intelligence layer for enterprise AI, grounding agents and Copilot in Work IQ, Fabric IQ, Foundry IQ and Web IQ.",
+    category: 'AI & Machine Learning',
+    importance: 'High',
+    tags: ['ai', 'microsoft', 'agents', 'copilot', 'foundry', 'fabric', 'enterprise'],
+    url: 'https://learn.microsoft.com/en-us/microsoft-iq',
+    color: '#D97757',
+  },
+  {
     name: 'Forward Deployed Engineer',
     description:
       "Anthropic's partner learning path for forward deployed engineers building and shipping Claude solutions with customers.",
@@ -355,16 +365,6 @@ export const RESOURCES = [
     tags: ['sales', 'b2b', 'enterprise', 'business', 'field guide'],
     url: 'https://wallet-rx.tarentoinitiatives.com/',
     color: '#96A874',
-  },
-  {
-    name: 'Microsoft IQ',
-    description:
-      "Microsoft's unified intelligence layer for enterprise AI, grounding agents and Copilot in Work IQ, Fabric IQ, Foundry IQ and Web IQ.",
-    category: 'AI & Machine Learning',
-    importance: 'High',
-    tags: ['ai', 'microsoft', 'agents', 'copilot', 'foundry', 'fabric', 'enterprise'],
-    url: 'https://learn.microsoft.com/en-us/microsoft-iq',
-    color: '#D97757',
   },
   {
     name: 'GraphRAG',

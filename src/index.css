@@ -115,6 +115,25 @@
   --cat-neutral-border: rgba(188, 192, 195, 0.32);
 }
 
+/* Subtle photographic backdrop behind the whole page */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('./assets/landing-bg.jpg') center / cover no-repeat;
+  opacity: var(--landing-bg-opacity, 0.1);
+}
+
+[data-theme='light'] {
+  --landing-bg-opacity: 0.14;
+}
+
+[data-theme='dark'] {
+  --landing-bg-opacity: 0.08;
+}
+
 /* knowledgelab's dark page is flat: no coloured background glow */
 [data-theme='dark'] body {
   background-image: none;
@@ -474,7 +493,7 @@ body {
    ========================================================================== */
 .sidebar {
   width: var(--sidebar-width);
-  background: var(--bg-sidebar);
+  background: color-mix(in srgb, var(--bg-sidebar) 72%, transparent);
   border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -784,6 +803,64 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 20px;
+}
+
+/* Category sections in the Bento view */
+.bento-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.bento-section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bento-section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--category-color);
+  background: var(--category-bg);
+  border: 1px solid var(--category-border);
+}
+
+.bento-section-count {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Search result count and match highlighting */
+.result-count {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-right: 4px;
+}
+
+.result-count strong {
+  color: var(--text-primary);
+}
+
+.search-highlight {
+  background: var(--accent-glow);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
 }
 
 .bento-card {
@@ -1907,6 +1984,8 @@ body {
     opacity: 0;
     pointer-events: none;
     z-index: 50;
+    /* Overlays the cards here, so stay opaque */
+    background: var(--bg-sidebar);
   }
 
   .sidebar.open {
