@@ -1,5 +1,15 @@
 export const RESOURCES = [
   {
+    name: 'The AI-native SDLC playbook',
+    description:
+      "Anthropic's partner course on reshaping the software development lifecycle around AI agents like Claude Code.",
+    category: 'Claude & Anthropic',
+    importance: 'High',
+    tags: ['claude', 'anthropic', 'sdlc', 'partners', 'course', 'claude code'],
+    url: 'https://anthropic-partners.skilljar.com/the-ai-native-sdlc-playbook',
+    color: '#D97757',
+  },
+  {
     name: 'Microsoft IQ',
     description:
       "Microsoft's unified intelligence layer for enterprise AI, grounding agents and Copilot in Work IQ, Fabric IQ, Foundry IQ and Web IQ.",
