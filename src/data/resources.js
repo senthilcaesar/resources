@@ -1,5 +1,15 @@
 export const RESOURCES = [
   {
+    name: 'GenAI Adoption Tracker',
+    description:
+      "Harvard Project on Workforce's tracker of US generative AI adoption at work and at home, built on the nationally representative Real-Time Population Survey.",
+    category: 'AI & Machine Learning',
+    importance: 'High',
+    tags: ['ai', 'genai', 'adoption', 'research', 'data', 'workforce', 'survey'],
+    url: 'https://www.genaiadoptiontracker.com/',
+    color: '#96A874',
+  },
+  {
     name: 'The AI-native SDLC playbook',
     description:
       "Anthropic's partner course on reshaping the software development lifecycle around AI agents like Claude Code.",
